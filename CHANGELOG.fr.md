@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=11d060f5866b5cf722fe4a3f4fb7054807c0e64940d6cc2f513ebe65eeaf1c9f -->
+<!-- phil-dev source-sha256=25cd75bfba47eecc65847331bcb17eecf0c07555b13acf8d9a446fb5f3f7f1f8 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,15 @@
 Tous les changements notables de `tilttek/check-in-rewards` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.3-alpha - 2026-12-29
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/checkin-bundle` 0.5, la version mineure qu'ouvre sa branche
+  principale, ainsi que la 0.4.
+- Accepte `phil/checkin` 0.4 et `phil/checkin-bundle` 0.6, les versions mineures publiées avec lui, en plus des
+  précédentes.
 
 ## 0.1.2-alpha - 2026-12-22
 
