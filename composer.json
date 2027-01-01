@@ -24,14 +24,19 @@
         "php": ">=8.5",
         "phil/checkin": "^0.3@dev || ^0.4@dev",
         "phil/resource": "^0.1@dev",
-        "tilttek/activity": "^0.1@dev"
+        "tilttek/activity": "^0.1@dev || ^0.2@dev"
     },
     "require-dev": {
-        "phil/checkin-bundle": "^0.4@dev || ^0.5@dev || ^0.6@dev",
+        "phil/checkin-bundle": "^0.6.1@dev",
         "phpunit/phpunit": "^13.4",
         "symfony/clock": "^8.2",
         "symfony/event-dispatcher": "^8.2",
-        "tilttek/quests": "^0.5@dev"
+        "tilttek/badges": "^0.5@dev",
+        "tilttek/quests": "^0.6@dev"
+    },
+    "conflict": {
+        "tilttek/badges": "<0.5",
+        "tilttek/quests": "<0.6"
     },
     "suggest": {
         "phil/checkin-bundle": "For the check-in desk whose CheckInRecorded event calls the recorder"
@@ -50,7 +55,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

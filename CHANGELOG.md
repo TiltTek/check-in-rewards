@@ -6,6 +6,26 @@ All notable changes to `tilttek/check-in-rewards` will be documented in this fil
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2027-01-01
+
+**When upgrading**: rebuild the projections of the badges and the quests whose criteria come from
+`AttendanceCriterion`, with `tilttek:activity:rebuild`, after the migrations of `tilttek/badges-bundle` 0.5 and
+`tilttek/quests-bundle` 0.6. A badge received by mistake is withdrawn by the rebuild.
+
+### Changed
+
+- **Breaking:** `toBadgeCriterion()` and `toQuestStep()` write a `distinct` criterion on `attendance.recorded`, which
+  `tilttek/badges` 0.5 and `tilttek/quests` 0.6 read; earlier versions are refused.
+- The development requirements ask for `phil/checkin-bundle` 0.6.1, which carries a security fix, and no earlier version.
+- Accepts `tilttek/activity` 0.2, the minor version its main branch opens, as well as 0.1.
+
+### Fixed
+
+- The attendance criteria count the admissions of their period, then the different sessions, days, places or weeks: the
+  order the scans arrive in no longer matters, and without an event a place seen at two events counts once.
+- The summary of a member's attendance without an event counts once a day or a place seen at two events.
+- The guide says that the weeks of a summary are those of every event.
+
 ## 0.1.3-alpha - 2026-12-29
 
 ### Changed

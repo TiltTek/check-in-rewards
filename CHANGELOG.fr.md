@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=25cd75bfba47eecc65847331bcb17eecf0c07555b13acf8d9a446fb5f3f7f1f8 -->
+<!-- phil-dev source-sha256=c2579cf0f6e93f4511410b4fe52971329f7ac52fe5e3c98d7d71249d4224daeb -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,28 @@
 Tous les changements notables de `tilttek/check-in-rewards` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2027-01-01
+
+**À la mise à niveau** : reconstruisez les projections des badges et des quêtes dont les critères viennent
+d'`AttendanceCriterion`, avec `tilttek:activity:rebuild`, après les migrations de `tilttek/badges-bundle` 0.5 et de
+`tilttek/quests-bundle` 0.6. La reconstruction retire un badge reçu à tort.
+
+### Modifié
+
+- **Rupture :** `toBadgeCriterion()` et `toQuestStep()` écrivent un critère `distinct` sur `attendance.recorded`, que
+  lisent `tilttek/badges` 0.5 et `tilttek/quests` 0.6 ; les versions plus anciennes sont refusées.
+- Les dépendances de développement demandent `phil/checkin-bundle` 0.6.1, qui porte un correctif de sécurité, et aucune
+  version plus ancienne.
+- Accepte `tilttek/activity` 0.2, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.
+
+### Corrigé
+
+- Les critères de présence comptent les admissions de leur période, puis les séances, jours, lieux ou semaines
+  différents : l'ordre d'arrivée des lectures ne joue plus, et sans événement un lieu vu à deux événements compte une
+  fois.
+- Le résumé des présences d'un membre sans événement compte une seule fois un jour ou un lieu vu à deux événements.
+- Le guide dit que les semaines d'un résumé sont celles de tous les événements.
 
 ## 0.1.3-alpha - 2026-12-29
 
